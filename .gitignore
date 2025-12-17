@@ -1,0 +1,14 @@
+wwwroot/
+bin/
+obj/
+*.user
+*.suo
+.vs/
+logs/
+*.log
+appsettings.Development.json
+appsettings.Production.json
+*.pfx
+*.cer
+*.p12
+C:\GRC\certs\

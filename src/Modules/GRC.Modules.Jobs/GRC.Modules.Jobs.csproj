@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12.0</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" Version="1.8.17" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="1.20.10" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.17" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\GRC.Core\GRC.Core.csproj" />
+    <ProjectReference Include="..\..\GRC.Infrastructure\GRC.Infrastructure.csproj" />
+    <ProjectReference Include="..\GRC.Modules.Discovery\GRC.Modules.Discovery.csproj" />
+    <ProjectReference Include="..\GRC.Modules.RBAC\GRC.Modules.RBAC.csproj" />
+    <ProjectReference Include="..\GRC.Modules.Audit\GRC.Modules.Audit.csproj" />
+  </ItemGroup>
+
+</Project>

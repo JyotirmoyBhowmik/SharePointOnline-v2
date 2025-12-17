@@ -1,0 +1,125 @@
+@model AuditSearchViewModel
+@{
+    ViewData["Title"] = "Forensic Search";
+}
+
+<div class="container-fluid mt-4">
+    <h2>Audit Log Forensic Search</h2>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Search Criteria</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Search" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="datetime-local" class="form-control" name="StartDate" value="@Model?.Criteria.StartDate?.ToString("yyyy-MM-ddTHH:mm")">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">End Date</label>
+                    <input type="datetime-local" class="form-control" name="EndDate" value="@Model?.Criteria.EndDate?.ToString("yyyy-MM-ddTHH:mm")">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Operation</label>
+                    <select class="form-select" name="Operation">
+                        <option value="">All Operations</option>
+                        <option value="FileAccessed">FileAccessed</option>
+                        <option value="FileDownloaded">FileDownloaded</option>
+                        <option value="FileUploaded">FileUploaded</option>
+                        <option value="FileDeleted">FileDeleted</option>
+                        <option value="FileModified">FileModified</option>
+                        <option value="FolderCreated">FolderCreated</option>
+                        <option value="PermissionChanged">PermissionChanged</option>
+                        <option value="SharingLinkCreated">SharingLinkCreated</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">User Email</label>
+                    <input type="text" class="form-control" name="UserEmail" placeholder="user@domain.com" value="@Model?.Criteria.UserEmail">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Site URL</label>
+                    <input type="text" class="form-control" name="SiteUrl" placeholder="https://tenant.sharepoint.com/sites/..." value="@Model?.Criteria.SiteUrl">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Client IP</label>
+                    <input type="text" class="form-control" name="ClientIP" placeholder="192.168.1.1" value="@Model?.Criteria.ClientIP">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Search Logs
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Results.Any())
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Found <strong>@Model.TotalResults</strong> audit log entries (limited to 1,000 results)
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5>Search Results</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Operation</th>
+                                <th>User</th>
+                                <th>Site</th>
+                                <th>Item Path</th>
+                                <th>Client IP</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var log in Model.Results)
+                            {
+                                <tr>
+                                    <td><small>@log.EventTime.ToString("yyyy-MM-dd HH:mm:ss")</small></td>
+                                    <td><span class="badge bg-info">@log.Operation</span></td>
+                                    <td><small>@log.UserEmail</small></td>
+                                    <td><small>@(log.SiteUrl.Length > 50 ? log.SiteUrl.Substring(0, 47) + "..." : log.SiteUrl)</small></td>
+                                    <td><code>@log.ItemPath</code></td>
+                                    <td>@log.ClientIP</td>
+                                    <td>
+                                        <a href="@Url.Action("Details", new { id = log.LogId })" class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> View JSON
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else if (Model != null)
+    {
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> No audit logs found matching your criteria.
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('table').DataTable({
+                pageLength: 50,
+                order: [[0, 'desc']],
+                dom: 'Bfrtip',
+                buttons: ['copy', 'csv', 'excel']
+            });
+        });
+    </script>
+}

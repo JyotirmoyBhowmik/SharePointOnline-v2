@@ -1,0 +1,90 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "GRC Dashboard";
+}
+
+<div class="container-fluid mt-4">
+    <h1 class="mb-4">Enterprise SharePoint GRC Platform</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Sites</h5>
+                    <p class="display-4">@Model.TotalSites</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Directory Objects</h5>
+                    <p class="display-4">@Model.TotalDirectoryObjects.ToString("N0")</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Flattened Permissions</h5>
+                    <p class="display-4">@Model.TotalPermissions.ToString("N0")</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title">High Risk Violations</h5>
+                    <p class="display-4">@Model.HighRiskViolations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Audit Activity</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Operation</th>
+                                <th>User</th>
+                                <th>Site</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var log in Model.RecentAuditLogs)
+                            {
+                                <tr>
+                                    <td>@log.EventTime.ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td>@log.Operation</td>
+                                    <td>@log.UserEmail</td>
+                                    <td>@log.SiteUrl</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="alert alert-info">
+                <strong>Quick Links:</strong>
+                <ul class="mb-0">
+                    <li><a href="/hangfire" class="alert-link">Hangfire Dashboard</a> - Monitor background jobs</li>
+                    <li><a href="/Discovery" class="alert-link">Site Inventory</a> - Browse discovered sites</li>
+                    <li><a href="/RBAC" class="alert-link">Permission Explorer</a> - "Who has access?" queries</li>
+                    <li><a href="/Audit" class="alert-link">Forensic Search</a> - Search audit logs</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
