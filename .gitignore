@@ -11,4 +11,3 @@ appsettings.Production.json
 *.pfx
 *.cer
 *.p12
-C:\GRC\certs\

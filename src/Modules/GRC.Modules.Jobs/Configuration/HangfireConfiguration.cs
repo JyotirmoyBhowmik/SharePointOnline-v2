@@ -60,7 +60,7 @@ public static class HangfireConfiguration
             tenantScanCron,
             new RecurringJobOptions 
             { 
-                Queue = "default",
+                QueueName = "default",
                 TimeZone = TimeZoneInfo.Local
             });
 
@@ -70,7 +70,7 @@ public static class HangfireConfiguration
             auditPollingCron,
             new RecurringJobOptions 
             { 
-                Queue = "critical",
+                QueueName = "critical",
                 TimeZone = TimeZoneInfo.Local
             });
 
@@ -80,7 +80,7 @@ public static class HangfireConfiguration
             permissionSyncCron,
             new RecurringJobOptions 
             { 
-                Queue = "default",
+                QueueName = "default",
                 TimeZone = TimeZoneInfo.Local
             });
     }

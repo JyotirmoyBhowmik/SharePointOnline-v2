@@ -56,7 +56,7 @@ public class DriveDeepScanService
         _logger.LogDebug("Scanning drive: {DriveName} ({DriveId})", driveName, driveId);
 
         // Store drive as root object (Level 0)
-        var driveObject = new DirectoryObject
+        var driveObject = new GRC.Core.Entities.DirectoryObject
         {
             ObjectId = Guid.NewGuid(),
             SiteId = siteId,
@@ -76,7 +76,7 @@ public class DriveDeepScanService
         try
         {
             var rootItem = await _graphClient.Drives[driveId]
-                .Root
+                .Items["root"]
                 .GetAsync(cancellationToken: cancellationToken);
 
             if (rootItem?.Id != null)
@@ -125,7 +125,7 @@ public class DriveDeepScanService
             var itemPath = $"{parentPath}.{SanitizePath(item.Name)}";
             var isFolder = item.Folder != null;
 
-            var dirObject = new DirectoryObject
+            var dirObject = new GRC.Core.Entities.DirectoryObject
             {
                 ObjectId = Guid.NewGuid(),
                 SiteId = siteId,

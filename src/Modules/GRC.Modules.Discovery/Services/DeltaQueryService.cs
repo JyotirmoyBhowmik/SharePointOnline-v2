@@ -38,8 +38,8 @@ public class DeltaQueryService
                 _logger.LogInformation("Performing initial delta scan (no previous token)");
                 
                 var deltaPage = await _graphClient.Drives[driveId]
-                    .Root
-                    .Delta()
+                    .Items["root"]
+                    .Delta
                     .GetAsync(cancellationToken: cancellationToken);
 
                 if (deltaPage?.Value != null)
@@ -49,18 +49,18 @@ public class DeltaQueryService
                     // Handle pagination
                     while (deltaPage?.OdataNextLink != null)
                     {
-                        var nextPageRequest = new Microsoft.Graph.Drives.Item.Items.Item.Delta.DeltaRequestBuilder(
-                            deltaPage.OdataNextLink,
-                            _graphClient.RequestAdapter);
-                        
-                        deltaPage = await nextPageRequest.GetAsync(cancellationToken: cancellationToken);
+                        deltaPage = await _graphClient.Drives[driveId]
+                            .Items["root"]
+                            .Delta
+                            .WithUrl(deltaPage.OdataNextLink)
+                            .GetAsync(cancellationToken: cancellationToken);
                         
                         if (deltaPage?.Value != null)
                         {
                             changes.AddRange(deltaPage.Value);
                         }
                     }
-
+                    
                     // Extract delta link (contains new token)
                     var newDeltaToken = ExtractDeltaToken(deltaPage?.OdataDeltaLink);
                     
@@ -79,8 +79,8 @@ public class DeltaQueryService
                 // Use existing delta token
                 var deltaRequestUrl = $"https://graph.microsoft.com/v1.0/drives/{driveId}/root/delta?token={deltaToken}";
                 var deltaPage = await _graphClient.Drives[driveId]
-                    .Root
-                    .Delta()
+                    .Items["root"]
+                    .Delta
                     .GetAsync(cancellationToken: cancellationToken);
 
                 if (deltaPage?.Value != null)
@@ -89,11 +89,11 @@ public class DeltaQueryService
 
                     while (deltaPage?.OdataNextLink != null)
                     {
-                        var nextPageRequest = new Microsoft.Graph.Drives.Item.Items.Item.Delta.DeltaRequestBuilder(
-                            deltaPage.OdataNextLink,
-                            _graphClient.RequestAdapter);
-                        
-                        deltaPage = await nextPageRequest.GetAsync(cancellationToken: cancellationToken);
+                        deltaPage = await _graphClient.Drives[driveId]
+                            .Items["root"]
+                            .Delta
+                            .WithUrl(deltaPage.OdataNextLink)
+                            .GetAsync(cancellationToken: cancellationToken);
                         
                         if (deltaPage?.Value != null)
                         {

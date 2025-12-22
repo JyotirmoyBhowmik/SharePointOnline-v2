@@ -108,7 +108,7 @@ public class PermissionFlattenerService
             var principalId = await EnsurePrincipalExistsAsync(
                 identity.User.Id,
                 identity.User.DisplayName,
-                identity.User.Email,
+                null,
                 "User",
                 cancellationToken);
 
